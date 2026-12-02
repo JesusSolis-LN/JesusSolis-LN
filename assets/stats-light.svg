@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="196" viewBox="0 0 680 196" role="img" aria-label="JesusSolis-LN GitHub Overview">
+  <defs>
+    <clipPath id="bar-clip">
+      <rect x="28" y="132" width="624" height="6" rx="3" ry="3" />
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="679" height="195" rx="10" ry="10" fill="#ffffff" stroke="#e5e7eb" />
+  <text x="28" y="34" fill="#656d76" font-size="11" font-weight="600" letter-spacing="1.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">JESUSSOLIS-LN // GITHUB OVERVIEW</text>
+  <line x1="28" y1="46" x2="652" y2="46" stroke="#e5e7eb" stroke-width="1" />
+  
+      <text x="28" y="72" fill="#656d76" font-size="10" font-weight="600" letter-spacing="1.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">REPOS</text>
+      <text x="28" y="98" fill="#1f2328" font-size="22" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">2</text>
+      <text x="184" y="72" fill="#656d76" font-size="10" font-weight="600" letter-spacing="1.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">STARS</text>
+      <text x="184" y="98" fill="#1f2328" font-size="22" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">0</text>
+      <text x="340" y="72" fill="#656d76" font-size="10" font-weight="600" letter-spacing="1.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">COMMITS (1Y)</text>
+      <text x="340" y="98" fill="#1f2328" font-size="22" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">41</text>
+      <text x="496" y="72" fill="#656d76" font-size="10" font-weight="600" letter-spacing="1.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">PRS (1Y)</text>
+      <text x="496" y="98" fill="#1f2328" font-size="22" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">0</text>
+  <rect x="28" y="132" width="624" height="6" rx="3" ry="3" fill="#f3f4f6" />
+  <g clip-path="url(#bar-clip)">
+      <rect x="28.00" y="132" width="372.76" height="6" fill="#3572a5" />
+      <rect x="400.76" y="132" width="164.70" height="6" fill="#8b949e" />
+      <rect x="565.46" y="132" width="66.10" height="6" fill="#555555" />
+      <rect x="631.55" y="132" width="12.31" height="6" fill="#8b949e" />
+      <rect x="643.86" y="132" width="8.14" height="6" fill="#8b949e" />
+  </g>
+  
+      <circle cx="32" cy="162" r="4" fill="#3572a5" />
+      <text x="42" y="166" fill="#1f2328" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Python <tspan fill="#656d76">59.7%</tspan></text>
+      <circle cx="158" cy="162" r="4" fill="#8b949e" />
+      <text x="168" y="166" fill="#1f2328" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Assembly <tspan fill="#656d76">26.4%</tspan></text>
+      <circle cx="284" cy="162" r="4" fill="#555555" />
+      <text x="294" y="166" fill="#1f2328" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">C <tspan fill="#656d76">10.6%</tspan></text>
+      <circle cx="410" cy="162" r="4" fill="#8b949e" />
+      <text x="420" y="166" fill="#1f2328" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Makefile <tspan fill="#656d76">2.0%</tspan></text>
+      <circle cx="536" cy="162" r="4" fill="#8b949e" />
+      <text x="546" y="166" fill="#1f2328" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">GDB <tspan fill="#656d76">1.3%</tspan></text>
+</svg>
