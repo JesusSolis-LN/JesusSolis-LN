@@ -2,7 +2,7 @@
 
 ### Emanuel Jesús Avendaño Solís
 
-<sub>Computer Engineering @ TEC · Co-founder & Technical Coordinator @ Velyth Innovations Labs</sub>
+<sub>Computer Engineering @ TEC</sub>
 
 <br /><br />
 
