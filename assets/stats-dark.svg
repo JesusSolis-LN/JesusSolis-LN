@@ -1,38 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="196" viewBox="0 0 680 196" role="img" aria-label="JesusSolis-LN GitHub Overview">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="206" viewBox="0 0 760 206" role="img" aria-label="JesusSolis-LN GitHub Telemetry">
   <defs>
-    <clipPath id="bar-clip">
-      <rect x="28" y="132" width="624" height="6" rx="3" ry="3" />
+    <clipPath id="bar-clip-dark">
+      <rect x="32" y="142" width="696" height="8" rx="4" ry="4" />
     </clipPath>
   </defs>
-  <rect x="0.5" y="0.5" width="679" height="195" rx="10" ry="10" fill="#0d1117" stroke="#21262d" />
-  <text x="28" y="34" fill="#8b949e" font-size="11" font-weight="600" letter-spacing="1.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">JESUSSOLIS-LN // GITHUB OVERVIEW</text>
-  <line x1="28" y1="46" x2="652" y2="46" stroke="#21262d" stroke-width="1" />
-  
-      <text x="28" y="72" fill="#8b949e" font-size="10" font-weight="600" letter-spacing="1.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">REPOS</text>
-      <text x="28" y="98" fill="#e6edf3" font-size="22" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">2</text>
-      <text x="184" y="72" fill="#8b949e" font-size="10" font-weight="600" letter-spacing="1.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">STARS</text>
-      <text x="184" y="98" fill="#e6edf3" font-size="22" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">0</text>
-      <text x="340" y="72" fill="#8b949e" font-size="10" font-weight="600" letter-spacing="1.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">COMMITS (1Y)</text>
-      <text x="340" y="98" fill="#e6edf3" font-size="22" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">41</text>
-      <text x="496" y="72" fill="#8b949e" font-size="10" font-weight="600" letter-spacing="1.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">PRS (1Y)</text>
-      <text x="496" y="98" fill="#e6edf3" font-size="22" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">0</text>
-  <rect x="28" y="132" width="624" height="6" rx="3" ry="3" fill="#161b22" />
-  <g clip-path="url(#bar-clip)">
-      <rect x="28.00" y="132" width="372.76" height="6" fill="#3572a5" />
-      <rect x="400.76" y="132" width="164.70" height="6" fill="#8b949e" />
-      <rect x="565.46" y="132" width="66.10" height="6" fill="#555555" />
-      <rect x="631.55" y="132" width="12.31" height="6" fill="#8b949e" />
-      <rect x="643.86" y="132" width="8.14" height="6" fill="#8b949e" />
+
+  <rect x="0.5" y="0.5" width="759" height="205" rx="12" ry="12" fill="#0b101b" stroke="#1e293b" />
+  <text x="32" y="34" fill="#94a3b8" font-size="10.5" font-weight="600" letter-spacing="1.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">TELEMETRY // PUBLIC &amp; PRIVATE REPOSITORIES</text>
+  <text x="728" y="34" text-anchor="end" fill="#34d399" font-size="10.5" font-weight="600" letter-spacing="1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">● ONLINE</text>
+  <line x1="32" y1="48" x2="728" y2="48" stroke="#1e293b" stroke-width="1" />
+
+  <!-- 4 Metric Boxes -->
+  <rect x="32" y="64" width="162" height="58" rx="8" fill="#111827" stroke="#1e293b" />
+  <text x="46" y="84" fill="#64748b" font-size="10" font-weight="600" letter-spacing="1.1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">REPOSITORIES</text>
+  <text x="46" y="110" fill="#f8fafc" font-size="22" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">9</text>
+
+  <rect x="210" y="64" width="162" height="58" rx="8" fill="#111827" stroke="#1e293b" />
+  <text x="224" y="84" fill="#64748b" font-size="10" font-weight="600" letter-spacing="1.1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">COMMITS (1Y)</text>
+  <text x="224" y="110" fill="#f8fafc" font-size="22" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">42</text>
+
+  <rect x="388" y="64" width="162" height="58" rx="8" fill="#111827" stroke="#1e293b" />
+  <text x="402" y="84" fill="#64748b" font-size="10" font-weight="600" letter-spacing="1.1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">LANGUAGES</text>
+  <text x="402" y="110" fill="#f8fafc" font-size="22" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">10</text>
+
+  <rect x="566" y="64" width="162" height="58" rx="8" fill="#111827" stroke="#1e293b" />
+  <text x="580" y="84" fill="#64748b" font-size="10" font-weight="600" letter-spacing="1.1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">CORE STACK</text>
+  <text x="580" y="110" fill="#38bdf8" font-size="20" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">C++ · PY</text>
+
+  <!-- Language bar -->
+  <rect x="32" y="142" width="696" height="8" rx="4" ry="4" fill="#1e293b" />
+  <g clip-path="url(#bar-clip-dark)">
+    <rect x="32" y="142" width="498.80" height="8" fill="#f34b7d" />
+    <rect x="530.80" y="142" width="70.36" height="8" fill="#34d399" />
+    <rect x="601.16" y="142" width="63.93" height="8" fill="#38bdf8" />
+    <rect x="665.09" y="142" width="17.13" height="8" fill="#fb923c" />
+    <rect x="682.22" y="142" width="45.78" height="8" fill="#a78bfa" />
   </g>
-  
-      <circle cx="32" cy="162" r="4" fill="#3572a5" />
-      <text x="42" y="166" fill="#e6edf3" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Python <tspan fill="#8b949e">59.7%</tspan></text>
-      <circle cx="158" cy="162" r="4" fill="#8b949e" />
-      <text x="168" y="166" fill="#e6edf3" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Assembly <tspan fill="#8b949e">26.4%</tspan></text>
-      <circle cx="284" cy="162" r="4" fill="#555555" />
-      <text x="294" y="166" fill="#e6edf3" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">C <tspan fill="#8b949e">10.6%</tspan></text>
-      <circle cx="410" cy="162" r="4" fill="#8b949e" />
-      <text x="420" y="166" fill="#e6edf3" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Makefile <tspan fill="#8b949e">2.0%</tspan></text>
-      <circle cx="536" cy="162" r="4" fill="#8b949e" />
-      <text x="546" y="166" fill="#e6edf3" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">GDB <tspan fill="#8b949e">1.3%</tspan></text>
+
+  <!-- Legend -->
+  <circle cx="36" cy="174" r="4" fill="#f34b7d" />
+  <text x="46" y="178" fill="#e2e8f0" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">C++ <tspan fill="#64748b">71.7%</tspan></text>
+
+  <circle cx="172" cy="174" r="4" fill="#34d399" />
+  <text x="182" y="178" fill="#e2e8f0" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">TeX <tspan fill="#64748b">10.1%</tspan></text>
+
+  <circle cx="308" cy="174" r="4" fill="#38bdf8" />
+  <text x="318" y="178" fill="#e2e8f0" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Python <tspan fill="#64748b">9.2%</tspan></text>
+
+  <circle cx="444" cy="174" r="4" fill="#fb923c" />
+  <text x="454" y="178" fill="#e2e8f0" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">MATLAB <tspan fill="#64748b">2.5%</tspan></text>
+
+  <circle cx="580" cy="174" r="4" fill="#a78bfa" />
+  <text x="590" y="178" fill="#e2e8f0" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">C / Shell / Asm <tspan fill="#64748b">6.5%</tspan></text>
 </svg>

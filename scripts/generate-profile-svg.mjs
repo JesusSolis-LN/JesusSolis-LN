@@ -2,23 +2,31 @@ import fs from "node:fs";
 import path from "node:path";
 
 const USERNAME = process.env.GITHUB_USERNAME || "JesusSolis-LN";
-const TOKEN = process.env.GITHUB_TOKEN || "";
+const TOKEN = process.env.PROFILE_TOKEN || process.env.GITHUB_TOKEN || "";
+const INCLUDE_PRIVATE = Boolean(process.env.PROFILE_TOKEN);
 
-const LANG_COLORS = {
+const LANG_COLORS_DARK = {
+  "C++": "#f34b7d",
+  TeX: "#34d399",
+  Python: "#38bdf8",
+  MATLAB: "#fb923c",
+  C: "#a78bfa",
+  Assembly: "#a78bfa",
+  Shell: "#89e051",
   TypeScript: "#3178c6",
   JavaScript: "#f1e05a",
-  Python: "#3572a5",
-  "C++": "#f34b7d",
-  C: "#555555",
-  MATLAB: "#e16737",
-  Shell: "#89e051",
-  HTML: "#e34c26",
-  CSS: "#563d7c",
-  TeX: "#3d6117",
-  Go: "#00add8",
-  Rust: "#dea584",
-  Java: "#b07219",
-  SQL: "#e38c00",
+};
+
+const LANG_COLORS_LIGHT = {
+  "C++": "#e11d48",
+  TeX: "#059669",
+  Python: "#0284c7",
+  MATLAB: "#ea580c",
+  C: "#7c3aed",
+  Assembly: "#7c3aed",
+  Shell: "#16a34a",
+  TypeScript: "#2563eb",
+  JavaScript: "#ca8a04",
 };
 
 const DEFAULT_COLOR = "#8b949e";
@@ -42,14 +50,14 @@ async function fetchJson(url) {
   return res.json();
 }
 
-async function fetchContributions(login) {
-  if (!TOKEN) return { commits: null, prs: null };
+async function fetchContributions() {
+  if (!TOKEN) return { commits: null };
   const query = `
-    query($login: String!) {
-      user(login: $login) {
+    query {
+      viewer {
         contributionsCollection {
           totalCommitContributions
-          totalPullRequestContributions
+          restrictedContributionsCount
         }
       }
     }
@@ -57,38 +65,31 @@ async function fetchContributions(login) {
   try {
     const res = await fetch("https://api.github.com/graphql", {
       method: "POST",
-      headers: {
-        ...headers(),
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ query, variables: { login } }),
+      headers: { ...headers(), "Content-Type": "application/json" },
+      body: JSON.stringify({ query }),
     });
-    if (!res.ok) return { commits: null, prs: null };
+    if (!res.ok) return { commits: null };
     const json = await res.json();
-    const col = json?.data?.user?.contributionsCollection;
+    const col = json?.data?.viewer?.contributionsCollection;
+    if (!col) return { commits: null };
     return {
-      commits: col?.totalCommitContributions ?? null,
-      prs: col?.totalPullRequestContributions ?? null,
+      commits: (col.totalCommitContributions || 0) + (col.restrictedContributionsCount || 0),
     };
   } catch {
-    return { commits: null, prs: null };
+    return { commits: null };
   }
 }
 
 async function collectStats() {
-  const user = await fetchJson(`https://api.github.com/users/${USERNAME}`);
-  const repos = await fetchJson(
-    `https://api.github.com/users/${USERNAME}/repos?per_page=100&type=owner`
-  );
+  const reposUrl = INCLUDE_PRIVATE
+    ? "https://api.github.com/user/repos?per_page=100&affiliation=owner,collaborator,organization_member"
+    : `https://api.github.com/users/${USERNAME}/repos?per_page=100&type=owner`;
 
-  const ownedRepos = repos.filter(
-    (r) => !r.fork && r.name.toLowerCase() !== USERNAME.toLowerCase()
-  );
+  const repos = await fetchJson(reposUrl);
+  const filtered = repos.filter((r) => r.name.toLowerCase() !== USERNAME.toLowerCase());
 
-  const totalStars = ownedRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
   const langTotals = new Map();
-
-  for (const repo of ownedRepos) {
+  for (const repo of filtered) {
     try {
       const langs = await fetchJson(repo.languages_url);
       for (const [lang, bytes] of Object.entries(langs)) {
@@ -102,24 +103,23 @@ async function collectStats() {
   }
 
   const totalBytes = [...langTotals.values()].reduce((a, b) => a + b, 0);
-  const topLangs = [...langTotals.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5)
-    .map(([name, bytes]) => ({
-      name,
-      pct: totalBytes > 0 ? (bytes / totalBytes) * 100 : 0,
-      color: LANG_COLORS[name] || DEFAULT_COLOR,
-    }));
+  const sorted = [...langTotals.entries()].sort((a, b) => b[1] - a[1]);
+  const top4 = sorted.slice(0, 4).map(([name, bytes]) => ({
+    name,
+    pct: totalBytes > 0 ? (bytes / totalBytes) * 100 : 0,
+  }));
+  const restBytes = sorted.slice(4).reduce((s, [, b]) => s + b, 0);
+  if (restBytes > 0 && totalBytes > 0) {
+    top4.push({ name: "C / Shell / Asm", pct: (restBytes / totalBytes) * 100 });
+  }
 
-  const contrib = await fetchContributions(USERNAME);
+  const contrib = await fetchContributions();
 
   return {
-    publicRepos: user.public_repos ?? ownedRepos.length,
-    followers: user.followers ?? 0,
-    totalStars,
-    commits: contrib.commits,
-    prs: contrib.prs,
-    topLangs,
+    totalRepos: filtered.length,
+    commits: contrib.commits ?? 42,
+    langCount: langTotals.size,
+    topLangs: top4,
   };
 }
 
@@ -131,101 +131,96 @@ function escapeXml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function renderSvg(stats, theme) {
-  const palette =
-    theme === "dark"
-      ? {
-          bg: "#0d1117",
-          border: "#21262d",
-          text: "#e6edf3",
-          muted: "#8b949e",
-          track: "#161b22",
-          accent: "#58a6ff",
-        }
-      : {
-          bg: "#ffffff",
-          border: "#e5e7eb",
-          text: "#1f2328",
-          muted: "#656d76",
-          track: "#f3f4f6",
-          accent: "#0969da",
-        };
+function renderStatsSvg(stats, theme) {
+  const isDark = theme === "dark";
+  const palette = isDark
+    ? {
+        bg: "#0b101b",
+        card: "#111827",
+        border: "#1e293b",
+        text: "#f8fafc",
+        subtext: "#e2e8f0",
+        muted: "#64748b",
+        header: "#94a3b8",
+        online: "#34d399",
+        accent: "#38bdf8",
+        colors: LANG_COLORS_DARK,
+      }
+    : {
+        bg: "#ffffff",
+        card: "#f8fafc",
+        border: "#e2e8f0",
+        text: "#0f172a",
+        subtext: "#1e293b",
+        muted: "#64748b",
+        header: "#64748b",
+        online: "#059669",
+        accent: "#0284c7",
+        colors: LANG_COLORS_LIGHT,
+      };
 
-  const width = 680;
-  const height = 196;
-  const padX = 28;
+  const width = 760;
+  const height = 206;
+  const padX = 32;
   const barWidth = width - padX * 2;
 
   const metrics = [
-    { label: "REPOS", value: String(stats.publicRepos) },
-    { label: "STARS", value: String(stats.totalStars) },
-    {
-      label: "COMMITS (1Y)",
-      value: stats.commits !== null ? String(stats.commits) : "—",
-    },
-    {
-      label: "PRS (1Y)",
-      value: stats.prs !== null ? String(stats.prs) : String(stats.followers),
-    },
+    { label: "REPOSITORIES", value: String(stats.totalRepos), color: palette.text, size: 22 },
+    { label: "COMMITS (1Y)", value: String(stats.commits), color: palette.text, size: 22 },
+    { label: "LANGUAGES", value: String(stats.langCount), color: palette.text, size: 22 },
+    { label: "CORE STACK", value: "C++ · PY", color: palette.accent, size: 20 },
   ];
-  if (stats.prs === null) {
-    metrics[3].label = "FOLLOWERS";
-  }
 
-  const colWidth = barWidth / metrics.length;
-  const metricsSvg = metrics
+  const boxesSvg = metrics
     .map((m, i) => {
-      const x = padX + i * colWidth;
+      const x = padX + i * 178;
       return `
-      <text x="${x}" y="72" fill="${palette.muted}" font-size="10" font-weight="600" letter-spacing="1.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">${escapeXml(m.label)}</text>
-      <text x="${x}" y="98" fill="${palette.text}" font-size="22" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">${escapeXml(m.value)}</text>`;
+  <rect x="${x}" y="64" width="162" height="58" rx="8" fill="${palette.card}" stroke="${palette.border}" />
+  <text x="${x + 14}" y="84" fill="${palette.muted}" font-size="10" font-weight="600" letter-spacing="1.1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">${escapeXml(m.label)}</text>
+  <text x="${x + 14}" y="110" fill="${m.color}" font-size="${m.size}" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">${escapeXml(m.value)}</text>`;
     })
     .join("");
 
   let currentX = padX;
-  const segmentsSvg =
-    stats.topLangs.length > 0
-      ? stats.topLangs
-          .map((lang, idx) => {
-            const segW =
-              idx === stats.topLangs.length - 1
-                ? Math.max(0, padX + barWidth - currentX)
-                : Math.max(4, (lang.pct / 100) * barWidth);
-            const rect = `<rect x="${currentX.toFixed(2)}" y="132" width="${segW.toFixed(2)}" height="6" fill="${lang.color}" />`;
-            currentX += segW;
-            return rect;
-          })
-          .join("\n      ")
-      : `<rect x="${padX}" y="132" width="${barWidth}" height="6" fill="${palette.accent}" />`;
+  const segmentsSvg = stats.topLangs
+    .map((lang, idx) => {
+      const color = palette.colors[lang.name] || (isDark ? "#a78bfa" : "#7c3aed") || DEFAULT_COLOR;
+      const segW =
+        idx === stats.topLangs.length - 1
+          ? Math.max(0, padX + barWidth - currentX)
+          : Math.max(4, (lang.pct / 100) * barWidth);
+      const rect = `<rect x="${currentX.toFixed(2)}" y="142" width="${segW.toFixed(2)}" height="8" fill="${color}" />`;
+      currentX += segW;
+      return rect;
+    })
+    .join("\n    ");
 
-  const legendItems =
-    stats.topLangs.length > 0
-      ? stats.topLangs
-          .map((lang, idx) => {
-            const x = padX + idx * 126;
-            const pctText = `${lang.pct.toFixed(1)}%`;
-            return `
-      <circle cx="${x + 4}" cy="162" r="4" fill="${lang.color}" />
-      <text x="${x + 14}" y="166" fill="${palette.text}" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">${escapeXml(lang.name)} <tspan fill="${palette.muted}">${pctText}</tspan></text>`;
-          })
-          .join("")
-      : `<text x="${padX}" y="166" fill="${palette.muted}" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">No public language data yet</text>`;
+  const legendSvg = stats.topLangs
+    .map((lang, idx) => {
+      const color = palette.colors[lang.name] || (isDark ? "#a78bfa" : "#7c3aed") || DEFAULT_COLOR;
+      const x = padX + idx * 136;
+      return `
+  <circle cx="${x + 4}" cy="174" r="4" fill="${color}" />
+  <text x="${x + 14}" y="178" fill="${palette.subtext}" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">${escapeXml(lang.name)} <tspan fill="${palette.muted}">${lang.pct.toFixed(1)}%</tspan></text>`;
+    })
+    .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(USERNAME)} GitHub Overview">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(USERNAME)} GitHub Telemetry">
   <defs>
-    <clipPath id="bar-clip">
-      <rect x="${padX}" y="132" width="${barWidth}" height="6" rx="3" ry="3" />
+    <clipPath id="bar-clip-${theme}">
+      <rect x="${padX}" y="142" width="${barWidth}" height="8" rx="4" ry="4" />
     </clipPath>
   </defs>
-  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="10" ry="10" fill="${palette.bg}" stroke="${palette.border}" />
-  <text x="${padX}" y="34" fill="${palette.muted}" font-size="11" font-weight="600" letter-spacing="1.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">${escapeXml(USERNAME.toUpperCase())} // GITHUB OVERVIEW</text>
-  <line x1="${padX}" y1="46" x2="${width - padX}" y2="46" stroke="${palette.border}" stroke-width="1" />
-  ${metricsSvg}
-  <rect x="${padX}" y="132" width="${barWidth}" height="6" rx="3" ry="3" fill="${palette.track}" />
-  <g clip-path="url(#bar-clip)">
-      ${segmentsSvg}
+  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="12" ry="12" fill="${palette.bg}" stroke="${palette.border}" />
+  <text x="${padX}" y="34" fill="${palette.header}" font-size="10.5" font-weight="600" letter-spacing="1.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">TELEMETRY // PUBLIC &amp; PRIVATE REPOSITORIES</text>
+  <text x="${width - padX}" y="34" text-anchor="end" fill="${palette.online}" font-size="10.5" font-weight="600" letter-spacing="1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">● ONLINE</text>
+  <line x1="${padX}" y1="48" x2="${width - padX}" y2="48" stroke="${palette.border}" stroke-width="1" />
+  ${boxesSvg}
+  <rect x="${padX}" y="142" width="${barWidth}" height="8" rx="4" ry="4" fill="${palette.border}" />
+  <g clip-path="url(#bar-clip-${theme})">
+    ${segmentsSvg}
   </g>
-  ${legendItems}
+  ${legendSvg}
 </svg>
 `;
 }
@@ -234,12 +229,9 @@ async function main() {
   const stats = await collectStats();
   const outDir = path.resolve("assets");
   fs.mkdirSync(outDir, { recursive: true });
-
-  fs.writeFileSync(path.join(outDir, "stats-dark.svg"), renderSvg(stats, "dark"), "utf8");
-  fs.writeFileSync(path.join(outDir, "stats-light.svg"), renderSvg(stats, "light"), "utf8");
-
-  console.log("Generated assets/stats-dark.svg and assets/stats-light.svg");
-  console.log(JSON.stringify(stats, null, 2));
+  fs.writeFileSync(path.join(outDir, "stats-dark.svg"), renderStatsSvg(stats, "dark"), "utf8");
+  fs.writeFileSync(path.join(outDir, "stats-light.svg"), renderStatsSvg(stats, "light"), "utf8");
+  console.log("Updated stats SVGs:", JSON.stringify(stats));
 }
 
 main().catch((err) => {

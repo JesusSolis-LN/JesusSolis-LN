@@ -4,18 +4,13 @@ on:
   schedule:
     - cron: "0 6 * * *"
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - "scripts/generate-profile-svg.mjs"
-      - ".github/workflows/update-profile.yml"
 
 permissions:
   contents: write
 
 jobs:
   build:
+    if: ${{ secrets.PROFILE_TOKEN != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -26,9 +21,9 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Generate minimalist SVGs
+      - name: Generate telemetry SVGs (public + private)
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: node scripts/generate-profile-svg.mjs
 
@@ -38,6 +33,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/stats-dark.svg assets/stats-light.svg
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update minimalist profile stats"
+            git commit -m "chore: update profile telemetry"
             git push
           fi
